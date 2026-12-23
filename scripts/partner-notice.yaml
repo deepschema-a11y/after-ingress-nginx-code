@@ -1,0 +1,8 @@
+# partner-notice.yaml
+subject: Change to the address of api.harbourlane.example
+send: at least four weeks before the change
+body:
+  - what: the service address will change on 2027-03-16
+  - action: allow the new addresses 198.51.100.10 and 198.51.100.11 as well as the current one
+  - test: https://api-test.harbourlane.example/health is live on the new address now
+  - contact: platform@harbourlane.example

@@ -1,0 +1,16 @@
+# grpcroute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: inventory
+  namespace: stock
+spec:
+  parentRefs:
+    - {name: public, namespace: edge}
+  hostnames: ["grpc.harbourlane.example"]
+  rules:
+    - matches:
+        - method:
+            service: stock.v1.Inventory
+      backendRefs:
+        - {name: inventory, port: 9000}

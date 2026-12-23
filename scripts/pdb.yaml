@@ -1,0 +1,8 @@
+# pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: gateway-data-plane, namespace: edge}
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: {gateway.networking.k8s.io/gateway-name: public}

@@ -1,0 +1,10 @@
+# ready.yaml
+host: help.harbourlane.example
+owner: support-web
+certificate_on_new_listener: true
+route_accepted: true
+parity_unexplained: 0
+dashboards_ready: true
+ttl_lowered_days_ago: 3
+rollback_rehearsed: true
+partners_confirmed: true

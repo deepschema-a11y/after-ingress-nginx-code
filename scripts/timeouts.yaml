@@ -1,0 +1,22 @@
+# timeouts.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: reports
+  namespace: shop
+spec:
+  parentRefs:
+    - {name: public, namespace: edge}
+  hostnames: ["shop.harbourlane.example"]
+  rules:
+    - matches:
+        - path: {type: PathPrefix, value: /reports}
+      timeouts:
+        request: 120s
+        backendRequest: 60s
+      retry:
+        codes: [502, 503]
+        attempts: 2
+        backoff: 200ms
+      backendRefs:
+        - {name: reports, port: 80}

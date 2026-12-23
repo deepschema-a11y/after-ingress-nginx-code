@@ -1,0 +1,19 @@
+# cutover-plan.yaml
+host: help.harbourlane.example
+owner: support-web
+change_window: tuesday 10:00-11:00
+before:
+  - ttl lowered to 60s at least two days earlier
+  - parity run clean
+  - dashboards open
+steps:
+  - {weight_new: 1, hold_minutes: 15}
+  - {weight_new: 10, hold_minutes: 30}
+  - {weight_new: 50, hold_minutes: 30}
+  - {weight_new: 100, hold_minutes: 1440}
+abort_if:
+  - 5xx rate above baseline by 0.5 points for 5 minutes
+  - p99 latency above 1.5 times baseline for 10 minutes
+  - any protected URL answers without credentials
+rollback: set weight_new to 0
+decision_maker: asha

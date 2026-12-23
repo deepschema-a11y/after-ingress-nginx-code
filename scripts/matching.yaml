@@ -1,0 +1,23 @@
+# matching.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalogue
+  namespace: shop
+spec:
+  parentRefs:
+    - {name: public, namespace: edge}
+  hostnames: ["shop.harbourlane.example"]
+  rules:
+    - matches:
+        - path: {type: PathPrefix, value: /api}
+          headers:
+            - {name: x-client, value: mobile}
+          method: GET
+        - path: {type: PathPrefix, value: /m/api}
+      backendRefs:
+        - {name: catalogue-mobile, port: 80}
+    - matches:
+        - path: {type: PathPrefix, value: /api}
+      backendRefs:
+        - {name: catalogue, port: 80}

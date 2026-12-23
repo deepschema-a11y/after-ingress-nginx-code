@@ -1,0 +1,14 @@
+# deny-old-class.yaml
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: no-nginx-ingress}
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["networking.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["ingresses"]
+  validations:
+    - expression: "!has(object.spec.ingressClassName) || object.spec.ingressClassName != 'nginx'"
+      message: "the nginx class is retired; use an HTTPRoute"

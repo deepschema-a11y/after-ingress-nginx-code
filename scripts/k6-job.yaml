@@ -1,0 +1,17 @@
+# k6-job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata: {name: load-test, namespace: migration-test}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:latest
+          args: ["run", "--vus", "50", "--duration", "10m", "/scripts/test.js"]
+          volumeMounts: [{name: scripts, mountPath: /scripts}]
+      volumes:
+        - name: scripts
+          configMap: {name: k6-scripts}

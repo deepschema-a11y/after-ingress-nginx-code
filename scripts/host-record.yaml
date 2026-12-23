@@ -1,0 +1,9 @@
+# host-record.yaml
+host: api.harbourlane.example
+owners: [orders, catalogue]
+unusual:
+  - accepts /V1/Orders in capitals for one partner until 2027-09-30
+  - 90s timeout on payment confirmation, no retries
+auth: none at edge, application tokens
+limits: 80 requests a second, global
+last_reviewed: 2027-04-12

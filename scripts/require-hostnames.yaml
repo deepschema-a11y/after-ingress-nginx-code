@@ -1,0 +1,22 @@
+# require-hostnames.yaml
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: httproute-needs-hostname}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["gateway.networking.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["httproutes"]
+  validations:
+    - expression: "has(object.spec.hostnames) && size(object.spec.hostnames) > 0"
+      message: "HTTPRoute must list at least one hostname"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: httproute-needs-hostname}
+spec:
+  policyName: httproute-needs-hostname
+  validationActions: ["Deny"]

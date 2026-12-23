@@ -1,0 +1,24 @@
+# headers.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: api
+  namespace: shop
+spec:
+  parentRefs:
+    - {name: public, namespace: edge}
+  hostnames: ["api.harbourlane.example"]
+  rules:
+    - filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - {name: x-env, value: production}
+            remove: [x-debug]
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - {name: strict-transport-security, value: "max-age=31536000"}
+              - {name: x-content-type-options, value: nosniff}
+      backendRefs:
+        - {name: api, port: 80}

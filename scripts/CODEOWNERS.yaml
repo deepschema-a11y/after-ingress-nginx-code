@@ -1,0 +1,8 @@
+# CODEOWNERS.yaml
+rules:
+  - path: edge/gateways/**
+    owners: [platform]
+  - path: apps/*/routes/**
+    owners: [app-team]
+  - path: apps/*/policies/**
+    owners: [app-team, platform]

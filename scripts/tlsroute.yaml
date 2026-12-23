@@ -1,0 +1,13 @@
+# tlsroute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: TLSRoute
+metadata:
+  name: legacy-pos
+  namespace: stores
+spec:
+  parentRefs:
+    - {name: public, namespace: edge, sectionName: passthrough}
+  hostnames: ["pos.harbourlane.example"]
+  rules:
+    - backendRefs:
+        - {name: pos, port: 8443}

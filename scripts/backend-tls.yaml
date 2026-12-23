@@ -1,0 +1,17 @@
+# backend-tls.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: payments-tls
+  namespace: shop
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: payments
+  validation:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: payments-ca
+    hostname: payments.shop.svc
